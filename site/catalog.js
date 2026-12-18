@@ -368,7 +368,7 @@
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const card = link.id ? link : cards.find(item => item.href === link.href);
       if (!card) return;
-      const size = parseInt(card.querySelector('small').textContent, 10);
+      const size = card.dataset.photo ? 1 : parseInt(card.querySelector('small').textContent, 10);
       if (!size) return;
       event.preventDefault();
       const sources = card.dataset.photo ? [card.dataset.photo] : Array.from({length:size}, (_, i) => 'assets/' + card.id + '/' + (i + 1) + '.webp?v=4');
