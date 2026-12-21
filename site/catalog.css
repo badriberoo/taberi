@@ -366,3 +366,15 @@ footer {background:var(--deep);color:var(--paper)}
 .viewer.expanded .sale-info {display:none}
 .card[data-photo] .open {display:block;font-size:18px;font-weight:600;white-space:nowrap;transform:none;width:auto}
 @media(max-width:650px){.sale-info span {order:3;flex-basis:100%}.sale-info{justify-content:space-between;gap:6px}}
+
+.feature[href$="saint-george.webp"] img {
+  width:min(52%,clamp(540px,46vw,750px));object-position:50% 54%;filter:none;
+}
+.feature[href$="saint-george.webp"]:after {
+  background:linear-gradient(90deg,var(--deep) 42%,transparent 59%),linear-gradient(0deg,#10191099,transparent 18%);
+}
+.artist img[src$="saint-george.webp"] {object-position:50% 54%;height:auto;aspect-ratio:1.29}
+@media(max-width:720px) {
+  .feature[href$="saint-george.webp"] img {width:min(100%,520px);margin:auto;bottom:auto;object-position:50% 65%}
+  .feature[href$="saint-george.webp"]:after {background:linear-gradient(0deg,var(--deep) 31%,transparent 52%)}
+}

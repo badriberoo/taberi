@@ -152,14 +152,16 @@
 
     const featured = [15, 6, 18, 14].map(id => select('#work-' + id)).filter(Boolean);
     const feature = select('.feature');
+    const firstPhoto = feature.querySelector('img');
+    featured.unshift({href: feature.href, src: firstPhoto.src, alt: firstPhoto.alt});
     let current = 0;
     const switchWork = delta => {
       current = (current + delta + featured.length) % featured.length;
       const card = featured[current];
       const img = new Image();
       feature.querySelector('img').replaceWith(img);
-      img.alt = card.querySelector('strong').textContent;
-      img.src = card.dataset.photo || 'assets/' + card.id + '/1.webp';
+      img.alt = card.alt || card.querySelector('strong').textContent;
+      img.src = card.src || card.dataset.photo || 'assets/' + card.id + '/1.webp';
       feature.href = card.href;
       select('.position').textContent = String(current+1).padStart(2,'0') + ' / ' + String(featured.length).padStart(2,'0');
       if (!reduced.matches) img.animate([{opacity:.45}, {opacity:1}], {duration:320});
@@ -367,6 +369,11 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const card = link.id ? link : cards.find(item => item.href === link.href);
+      if (!card && link.matches('.feature') && link.href === link.querySelector('img').src) {
+        event.preventDefault();
+        openWork(link, link.querySelector('img').alt, [link.href]);
+        return;
+      }
       if (!card) return;
       const size = card.dataset.photo ? 1 : parseInt(card.querySelector('small').textContent, 10);
       if (!size) return;
