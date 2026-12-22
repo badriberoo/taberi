@@ -1,3 +1,82 @@
+/* TABERI | Analytics only after a visitor opts in. */
+(() => {
+  'use strict';
+  if (!['taberi.ge', 'www.taberi.ge'].includes(location.hostname)) return;
+  const id = 'G-RVVQYV5Z4K';
+  const key = 'taberi_analytics_consent_v1';
+  let choice = null;
+  try { choice = localStorage.getItem(key); } catch (_) {}
+  let started = false;
+  const permitted = () => choice === 'yes';
+  const disableKey = 'ga-disable-' + id;
+  window[disableKey] = !permitted();
+  function start() {
+    if (!permitted()) return;
+    window[disableKey] = false;
+    if (started) {
+      window.gtag('consent', 'update', {analytics_storage: 'granted'});
+      return;
+    }
+    started = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('consent', 'update', {analytics_storage: 'granted'});
+    window.gtag('js', new Date());
+    window.gtag('config', id, {allow_google_signals: false, allow_ad_personalization_signals: false});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(tag);
+  }
+  function stop() {
+    window[disableKey] = true;
+    if (started) window.gtag('consent', 'update', {analytics_storage: 'denied'});
+    for (const part of document.cookie.split(';')) {
+      const name = part.trim().split('=')[0];
+      if (!/^_ga(?:_|$)/.test(name)) continue;
+      for (const domain of ['', '; domain=taberi.ge', '; domain=' + location.hostname]) {
+        document.cookie = name + '=; Max-Age=0; path=/' + domain + '; SameSite=Lax; Secure';
+      }
+    }
+  }
+  const css = document.createElement('style');
+  css.textContent = '.taberi-analytics-panel{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:30;width:min(390px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;background:var(--paper,#faf7ef);color:var(--ink,#243122);border:1px solid var(--line,#d7d3c5);border-radius:14px;box-shadow:0 6px 32px #0002;font:inherit}.taberi-analytics-panel h2{font-size:17px;margin:0 0 6px}.taberi-analytics-panel p{font-size:13px;margin:0 0 12px;line-height:1.55}.taberi-analytics-panel a{text-decoration:underline}.taberi-analytics-panel .choice{display:flex;gap:8px;flex-wrap:wrap}.taberi-analytics-panel .choice button{flex:1;min-width:110px;border:1px solid var(--olive,#293827);border-radius:8px;min-height:44px;padding:6px 10px;font-size:14px;font-weight:600}.taberi-analytics-panel .choice button:first-child{background:var(--olive,#293827);color:var(--paper,#faf7ef)}.taberi-analytics-settings{font-size:13px;text-decoration:underline;min-height:44px;color:inherit}';
+  document.head.append(css);
+  const panel = document.createElement('section');
+  panel.className = 'taberi-analytics-panel';
+  panel.setAttribute('aria-label', 'სტატისტიკის პარამეტრები');
+  panel.innerHTML = '<h2>ვიზიტების სტატისტიკა</h2><p>თქვენი თანხმობით Google Analytics აღრიცხავს ვიზიტებს, ნანახ გვერდებს, მოწყობილობასა და ვიზიტის წყაროს და იყენებს სტატისტიკურ ქუქი-ფაილებს. არჩევანის შეცვლა ნებისმიერ დროს შეგიძლიათ საიტის ქვედა ნაწილში. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">როგორ ამუშავებს Google მონაცემებს</a>.</p><div class="choice"><button type="button" data-consent="yes">ვეთანხმები</button><button type="button" data-consent="no">უარყოფა</button></div>';
+  panel.hidden = choice === 'yes' || choice === 'no';
+  document.body.append(panel);
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'taberi-analytics-settings';
+  settings.textContent = 'სტატისტიკის პარამეტრები';
+  settings.addEventListener('click', () => { panel.hidden = false; panel.querySelector('button').focus(); });
+  (document.querySelector('footer .foot-end') || document.querySelector('footer') || document.body).append(settings);
+  panel.querySelectorAll('[data-consent]').forEach(button => {
+    button.addEventListener('click', () => {
+      choice = button.dataset.consent;
+      try { localStorage.setItem(key, choice); } catch (_) {}
+      panel.hidden = true;
+      if (permitted()) start(); else stop();
+    });
+  });
+  if (permitted()) start();
+  document.addEventListener('click', event => {
+    if (!permitted() || !started) return;
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    const url = link.getAttribute('href');
+    const type = url.startsWith('tel:') ? 'phone' : /^https:\/\/(www\.)?(facebook\.com|m\.me)\//i.test(url) ? 'facebook' : '';
+    if (type) window.gtag('event', 'contact_click', {contact_method: type});
+  }, true);
+})();
+
 (() => {
   'use strict';
   const select = selector => document.querySelector(selector);
