@@ -14,6 +14,7 @@
     try { localStorage.setItem(key,lang); } catch (_) {}
   }
   const words = {
+"სხვა ნამუშევრები":"More works","სიმაღლე":"Height","დამზადების ვადა":"Production time","მასალა":"Material","სანთლების რაოდენობა":"Candle capacity","მოგვწერეთ":"Message us","შეკვეთა ტელეფონით":"Call to order","ჯვარცმა კლდის ფორმის საყრდენზე. ჯვრის გლუვ ზედაპირს მაცხოვრის ფიგურის ნატიფი რელიეფი გამოარჩევს.":"A crucifix on a rock-shaped base. The finely carved figure of Christ stands out against the smooth surface of the cross.","წმინდა გიორგი შუბით განგმირავს გველეშაპს. სურათზე ერთი ქანდაკება სამი რაკურსითაა ნაჩვენები.":"Saint George strikes the dragon with his spear. The image shows the same sculpture from three angles.",
   "50 სმ":"50 cm","ძვირფასი მარმარილო":"Fine marble",
   "ანგელოზი გაშლილი ფრთებით": "Angel with Outstretched Wings",
   "ანგელოზი გულთან შეკრული ხელებით": "Angel with Hands Clasped to the Heart",
@@ -664,7 +665,7 @@
   }
   const standalone = [...document.querySelectorAll('.photo-zoom')];
   standalone.forEach((button, i) => {
-    button.onclick = () => openWork(button, select('.bar h2').textContent,
+    button.onclick = () => openWork(button, select('.product h1, .bar h2').textContent,
       standalone.map(item => item.querySelector('img').src), i);
   });
   // The static cards and sync script share the same numbered photo paths.
