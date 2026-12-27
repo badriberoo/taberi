@@ -383,19 +383,18 @@ footer {background:var(--deep);color:var(--paper)}
 .feature[href*="work-6.html"] {
   --art-width: min(47%, clamp(475px, 41vw, 665px));
   --art-y: -56%;
-  --backdrop: url("assets/work-6/studio-1.webp");
+
 }
 .feature[href*="work-18.html"] {
   --art-width: min(46%, clamp(375px, 33vw, 535px));
   --art-y: -53%;
-  --backdrop: url("assets/work-18/studio-1.webp");
+
 }
 
   .feature:is([href*="work-6.html"],[href*="work-18.html"]) {overflow:hidden}
   .feature:is([href*="work-6.html"],[href*="work-18.html"])::before {
     content:""; position:absolute; inset:-10% -10% -10% 40%;
-    background:var(--backdrop) center/cover;
-    filter:blur(45px) brightness(.55);
+    background:linear-gradient(175deg,#13251e 10%,#1c3027 55%,#233e33 82%,#14281e);
   }
   .feature:is([href*="work-6.html"],[href*="work-18.html"]) img {
     inset:42% auto auto 74%; width:var(--art-width); height:auto;
@@ -411,6 +410,6 @@ footer {background:var(--deep);color:var(--paper)}
 @media(max-width:720px) {
     .feature:is([href*="work-6.html"],[href*="work-18.html"])::before {inset:-10% -10% 20%}
     .feature:is([href*="work-6.html"],[href*="work-18.html"]) img {left:50%;top:29%;width:min(96%,390px)}
-    .feature:is([href*="work-6.html"],[href*="work-18.html"])[href*="work-18.html"] img {width:min(94%,clamp(300px,73vw,360px))}
+    .feature:is([href*="work-6.html"],[href*="work-18.html"])[href*="work-18.html"] img {width:min(94%,clamp(280px,72vw,350px))}
     .feature:is([href*="work-6.html"],[href*="work-18.html"])::after {background:linear-gradient(0deg,var(--deep) 39%,transparent 47%)}
 }
