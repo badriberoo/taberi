@@ -458,16 +458,24 @@
     const firstPhoto = feature.querySelector('img');
     featured.unshift({href: feature.href, src: firstPhoto.src, alt: firstPhoto.alt});
     let current = 0;
-    const switchWork = delta => {
+    let requestId = 0;
+    const switchWork = async delta => {
+      const id = ++requestId;
       current = (current + delta + featured.length) % featured.length;
       const card = featured[current];
       const img = new Image();
-      feature.querySelector('img').replaceWith(img);
       img.alt = card.alt || card.querySelector('strong').textContent;
       img.src = card.src || card.dataset.studio?.split(",")[0] || card.dataset.photo || 'assets/' + card.id + '/1.webp';
+      try {
+        await img.decode();
+      } catch {
+        if (!img.naturalWidth) return;
+      }
+      if (id !== requestId) return;
+      feature.querySelector('img').replaceWith(img);
       feature.href = card.href;
       select('.position').textContent = String(current+1).padStart(2,'0') + ' / ' + String(featured.length).padStart(2,'0');
-      if (!reduced.matches) img.animate([{opacity:.45}, {opacity:1}], {duration:320});
+      if (!reduced.matches) feature.animate([{opacity:.78}, {opacity:1}], {duration:260, easing:"ease-out"});
     };
     select('.slider .prev').onclick = () => switchWork(-1);
     select('.slider .next').onclick = () => switchWork(1);
